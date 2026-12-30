@@ -144,10 +144,11 @@ hair_draw:
 .pool
 .section .rodata
 .align 2
-hairballs: .word 0,-15*256,5*256, 0,10*256,-4*256, 0,101*256,14*256
+hairballs: .word 0,-16*256,6*256, 0,10*256,-2*256, 0,101*256,14*256
 bin hairhead,hairhead.bin
 bin hairpins,hairpins.bin
 bin hairrest,hairrest.bin
+bin hairnear,hairnear.bin
 bin hairball,hairball.bin
 bin hairtex,hairtex.bin
 bin hairshine,hairshine.bin
@@ -294,7 +295,7 @@ again:
  bne again
  ldmfd sp!,{r4-r11,lr}
  bx lr
-radii: .word 38,30,42
+radii: .word 36,31,42
 c_n: .word 0
 c_a: .word 0
 c_b: .word 0
@@ -415,7 +416,17 @@ ribbons:
  ldr r7,[r6,#8]
  ldr r8,[r6,#32]
  add r7,r7,r8
- cmp r7,#2*(128+8)
+ ldr r9,[r6]                  @ in front only where it is nearer than the round of the face, or of the neck
+ mov r10,r9,lsr #16
+ mov r9,r9,lsl #16
+ mov r9,r9,lsr #16
+ subs r9,r9,#CX
+ rsbmi r9,r9,#0
+ cmp r10,#CY+42
+ addgt r9,r9,#128
+ ldr r10,=hairnear
+ ldrb r9,[r10,r9]
+ cmp r7,r9
  movgt r8,r4
  movle r8,r5
  strh r1,[r8],#2

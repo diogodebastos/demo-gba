@@ -16,8 +16,8 @@ def knot():
     for i in range(N):
         t=u()*6.283; r=2+math.cos(3*t); a=u()*6.283; q=.42; yield (r+q*math.cos(a))*math.cos(2*t)*25,(r+q*math.cos(a))*math.sin(2*t)*25,(math.sin(3*t)+q*math.sin(a))*25
 def word():
-    b=sorted(textbits("TWO AA")); 
-    for i in range(N): x,y=b[i%len(b)]; k=i//len(b); yield (x+(k%3+.5)/3-17.5)*5.1,(y+(k//3%4+.5)/4-3.5)*8.6,(-9,5,13)[k//12]
+    b=sorted(textbits("DEMO GBA")); 
+    for i in range(N): x,y=b[i%len(b)]; k=i//len(b); yield (x+(k%3+.5)/3-23.5)*3.85,(y+(k//3%4+.5)/4-3.5)*7.6,(-9,5,13)[k//12]
 o=[]
 for f in (gal,bat,knot,word):
     p=list(f()); random.shuffle(p)

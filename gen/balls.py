@@ -42,9 +42,9 @@ P+=[(0,0,0),(20,8,40)]+[ramp([(0,(255,250,220)),(.45,(255,196,90)),(.5,(150,40,9
 pal("ballpal.bin",P[:240],240)
 sh=[[1 if math.hypot((x-31.5)/31,(y-15.5)/11)<1 else 0 for x in range(64)] for y in range(32)]
 raw("shadow.bin",pack4(tiles8(sh,64,32)))
-# title: 192 x 32, letters 5 wide x 4, bevelled by a colour per line
-bits=textbits("TWO AA"); T=[[0]*192 for _ in range(32)]; X0=(192-35*5)//2
-on=lambda x,y:((x-X0)//5,(y-1)//4) in bits and x>=X0 and y>=1
+# title: 192 x 32, letters 4 wide x 4, bevelled by a colour per line
+bits=textbits("DEMO GBA"); T=[[0]*192 for _ in range(32)]; X0=(192-47*4)//2
+on=lambda x,y:((x-X0)//4,(y-1)//4) in bits and x>=X0 and y>=1
 for y in range(32):
     for x in range(192):
         if on(x,y): T[y][x]=2+min(13,y*14//29)

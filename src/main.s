@@ -1,4 +1,4 @@
-@ TWO AA - boot, scene changes, vertical blank
+@ DEMO GBA - boot, scene changes, vertical blank
 .include "src/gba.inc"
 .section .start,"ax",%progbits
 .arm

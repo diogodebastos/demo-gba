@@ -9,7 +9,7 @@ for y in range(HT):
         tx,ty=x//12,y//12; t=tone.setdefault((tx,ty),random.random()); g=x%12==0 or y%12==0; e=x%12==1 or y%12==1
         k=.42+.2*t+(.14 if e else 0)-(.3 if g else 0)+.12*math.sin(x*.021+1)*math.sin(y*.03); img[y][x]=TL+max(0,min(23,int(k*24)))
 def battery(cx,cy,flip):
-    L,R=78,17; word=textbits("TWO"if flip else"AA")
+    L,R=78,17; word=textbits("GBA"if flip else"DEMO")
     for y in range(cy-R-6,cy+R+9):
         for x in range(cx-L-8,cx+L+14):
             u=(x-cx)*(-1 if flip else 1); v=y-cy
@@ -23,7 +23,7 @@ def battery(cx,cy,flip):
             elif u>30: c=CU+int(lt*15.9)
             else: c=GR+int(lt*8)
             if -L+3<=u<=30:
-                wd=len("TWO" if flip else "AA")*6-1; a=(x-cx+(-12 if flip else 25)+wd*3//2+0)//3; b=(v+10)//3
+                wd=len("GBA" if flip else "DEMO")*6-1; a=(x-cx+(-20 if flip else 22)+wd*3//2+0)//3; b=(v+10)//3
                 if (a,b) in word: c=GR+12+int(lt*9.9)
             img[y][x]=c
 battery(84,66,False); battery(156,118,True)

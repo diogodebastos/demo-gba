@@ -4,7 +4,7 @@
 # ./build.sh asm    only assemble again
 # START=3 HOLD=1 OUT=x.gba ./build.sh asm   begin with (and stay on) one scene
 set -e
-cd "$(dirname "$0")"; mkdir -p build; X=${CROSS:-arm-none-eabi-}; OUT=${OUT:-two-aa.gba}
+cd "$(dirname "$0")"; mkdir -p build; X=${CROSS:-arm-none-eabi-}; OUT=${OUT:-demo-gba.gba}
 if [ "$1" != asm ]; then
  pids=""; for g in gen/[a-z]*.py; do case $g in gen/lib.py) continue;; esac; python3 $g & pids="$pids $!"; done
  for p in $pids; do wait $p; done

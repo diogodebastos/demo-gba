@@ -1,9 +1,9 @@
-# TWO AA
-A demo for a stock Game Boy Advance, written in ARM assembly. Fifteen scenes in 128 seconds, then it starts again. It plays itself; the buttons do nothing. Named after what powers the console.
+# DEMO GBA
+A demo for a stock Game Boy Advance, written in ARM assembly. Fifteen scenes in 128 seconds, then it starts again. It plays itself; the buttons do nothing.
 
 Inspired by [IMPOSSIBLE](https://github.com/Kodoque1/super-demo), which does this for the Super Nintendo. No code or data is shared with it: the heads, the statue and the man are my own models, not scans.
 
-**To watch it:** open [`two-aa.gba`](two-aa.gba) in a GBA emulator such as mGBA, with the sound on.
+**To watch it:** open [`demo-gba.gba`](demo-gba.gba) in a GBA emulator such as mGBA, with the sound on.
 
 | | | |
 |:---:|:---:|:---:|
@@ -61,7 +61,7 @@ Tests need any libretro GBA core and a C compiler: `cc -O2 -w -o tools/run tools
 - `tools/gifs.sh` records the GIFs above
 
 The sculptures and the runner's training are only needed if you want to change them; their results are in the repository.
-- `cc -O3 -w -o build/export sculpt/export.c -lm`, then `build/export marble` (or `moai`, `face`, `poses`) writes `gen/data/`
+- `cc -O3 -w -o build/export sculpt/export.c -lm`, then `build/export marble` (or `moai`, `face`, `poses`) writes `gen/data/`; `build/export look 2` draws a large preview of the head
 - `cc -O3 -w -o build/train motion/train.c -lm`, then `build/train 1 200` prints a score and the 30 numbers for `motion/man.txt`; `motion/throws.c` looks for the three throws
 
 ## Where things are

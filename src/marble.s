@@ -53,13 +53,14 @@ marble_draw:
  mov r11,r0
  mov r10,#0
 lamp:
- @ lamp 0 goes round one way, lamp 1 the other, both up and down
- cmp r10,#0
- mov r4,r11,lsl #2
- addeq r4,r4,#700
- rsbne r4,r4,#0
- subne r4,r4,r11
- addne r4,r4,#256             @ round, 1024
+ @ the lamps pass each other in front of the face, both up and down
+ add r0,r11,r11,lsl #2
+ add r0,r0,r10,lsl #9
+ add r0,r0,#100
+ bl sincos
+ ldr r1,=290
+ mul r4,r0,r1
+ mov r4,r4,asr #14            @ from ear to ear and back, 0 = in front of the nose
  mov r0,r11,lsl #1
  add r0,r0,r11
  add r0,r0,r10,lsl #9

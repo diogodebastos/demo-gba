@@ -17,55 +17,65 @@ enum{SKIN,HAIR,EYE,LIP,CLOTH};
 static int HAIRCUT=1; // 1 carved curls, 0 bald (for the long hair), 2 short smooth hair
 static float LID=0;   // 1 = eyes closed (marble keeps blank open eyes)
 static float skin(V p){ // symmetric part, x>=0
- float d=ell(p,v(0,.30,.13),v(.60,.62,.73));
- d=smin(d,ell(p,v(0,-.16,-.13),v(.50,.66,.535)),.18f);
- d=smin(d,cap(p,v(.36,-.36,.04),v(.10,-.76,-.38),.13f,.115f),.16f);
- d=smin(d,ell(p,v(0,-.75,-.46),v(.15,.12,.13)),.17f);
- d=smin(d,ell(p,v(.29,-.16,-.42),v(.16,.15,.15)),.22f);
- d=smin(d,cap(p,v(.05,.175,-.585),v(.37,.19,-.42),.055f,.035f),.16f);
- d=smax(d,-ell(p,v(.215,.055,-.70),v(.135,.085,.155)),.13f);
- // muzzle
- d=smin(d,ell(p,v(0,-.42,-.51),v(.23,.20,.155)),.18f);
- // nose
- d=smin(d,cap(p,v(0,.17,-.585),v(0,-.13,-.745),.052f,.068f),.10f);
- d=smin(d,ell(p,v(0,-.165,-.755),v(.082,.066,.074)),.06f);
- d=smin(d,ell(p,v(.092,-.19,-.675),v(.05,.05,.075)),.06f);
- d=smax(d,-ell(p,v(.048,-.243,-.715),v(.026,.02,.036)),.025f);
- // ear
- {V q=sub(p,v(.575,.0,.10));float c=cosf(.35f),s=sinf(.35f);q=v(q.x*c+q.z*s,q.y,-q.x*s+q.z*c);float e=ell(q,v(.02,0,.02),v(.05,.175,.105));e=smax(e,-ell(q,v(.075,.02,.0),v(.045,.115,.062)),.03f);d=smin(d,e,.05f);}
- // neck, collar bones, shoulders
- d=smin(d,cap(p,v(0,-.55,.16),v(0,-1.2,.22),.31f,.35f),.14f);
- d=smin(d,cap(p,v(0,-1.36,.26),v(.78,-1.50,.30),.27f,.24f),.34f);
+ float d=ell(p,v(0,.31,.14),v(.575,.60,.71));
+ d=smin(d,ell(p,v(0,-.11,-.11),v(.468,.645,.535)),.18f);
+ d=smin(d,cap(p,v(.38,-.18,.06),v(.25,-.51,-.06),.10f,.085f),.20f);              // back of the jaw
+ d=smin(d,cap(p,v(.25,-.51,-.06),v(.05,-.715,-.42),.085f,.085f),.20f);            // jaw line
+ d=smin(d,ell(p,v(0,-.715,-.480),v(.125,.105,.115)),.17f);                         // chin
+ d=smin(d,ell(p,v(.29,-.13,-.385),v(.17,.145,.155)),.22f);                         // cheek bone
+ d=smin(d,cap(p,v(.07,.215,-.575),v(.35,.215,-.41),.050f,.035f),.13f);            // brow
+ d=smax(d,-ell(p,v(.225,.05,-.71),v(.150,.095,.150)),.12f);                        // socket
+ d=smin(d,ell(p,v(0,-.415,-.470),v(.235,.19,.170)),.19f);                          // muzzle
+ d=smin(d,cap(p,v(0,.20,-.575),v(0,-.09,-.725),.040f,.046f),.09f);                // nose
+ d=smin(d,ell(p,v(0,-.135,-.745),v(.066,.058,.066)),.05f);
+ d=smin(d,ell(p,v(.075,-.165,-.665),v(.045,.043,.068)),.045f);
+ d=smax(d,-ell(p,v(.038,-.212,-.690),v(.020,.017,.030)),.02f);
+ d=smax(d,-cap(p,v(0,-.235,-.690),v(0,-.315,-.690),.016f,.022f),.035f);           // groove under the nose
+ {V q=sub(p,v(.575,.02,.10));float c=cosf(.45f),s=sinf(.45f);q=v(q.x*c+q.z*s,q.y,-q.x*s+q.z*c);q.z+=q.y*.12f;float e=ell(q,v(.01,0,.02),v(.045,.165,.095));e=smax(e,-ell(q,v(.055,.02,.012),v(.036,.115,.058)),.025f);d=smin(d,e,.045f);}
+ d=smin(d,cap(p,v(0,-.50,.16),v(0,-1.2,.20),.265f,.29f),.10f);                     // neck
+ d=smin(d,cap(p,v(.23,-.42,.12),v(.045,-1.13,-.09),.05f,.05f),.10f);
+ d=smin(d,cap(p,v(0,-1.36,.24),v(.78,-1.50,.28),.25f,.23f),.26f);
  return d;}
-static float lids(V p){ // ball of lid with a slit
- V c=v(.215,.035,-.475);V q=sub(p,c);float o=len(v(q.x*.86f,q.y,q.z))-.128f;
- float up=.045f*(1-LID)-.035f*LID,lo=-.043f; float k=1-(q.x/.125f)*(q.x/.125f);k=k<0?0:k;
- float slit=mx(q.y-up*k-.004f,lo*k-q.y);           // inside slit <0
- return smax(o,-mx(slit,-(-q.z-.02f)),.010f);}
-static float eyeb(V p){return len(sub(p,v(.215,.035,-.475)))-.113f;}
-static float lips(V p){p.z+=.047f;
- float u=smin(cap(p,v(.035,-.372,-.652),v(.12,-.392,-.612),.030f,.025f),cap(p,v(.12,-.392,-.612),v(.205,-.425,-.525),.025f,.007f),.03f);
- float l=smin(cap(p,v(0,-.468,-.635),v(.10,-.462,-.612),.041f,.034f),cap(p,v(.10,-.462,-.612),v(.20,-.428,-.525),.034f,.007f),.03f);
- return smin(u,l,.012f);}
-static float hairline(V p){return p.y-.50f+.42f*st(-.42f,.05f,p.z)+.25f*st(.1f,.6f,p.z)+.10f*cosf(p.x*4)*0;}
+#define EC v(.225,.040,-.475)
+#define EW_ .150f
+static float slitf(V q){float k=1-(q.x/EW_)*(q.x/EW_);k=k<0?0:k;float t=q.x*.10f; // the outer corner sits a little higher
+ float up=.074f*(1-LID)-.045f*LID;return mx(q.y-t-up*powf(k,.75f)-.002f,-.050f*k-(q.y-t));}
+static float lids(V p){V q=sub(p,EC);float o=len(v(q.x*.90f,q.y,q.z))-.158f;return smax(o,-mx(slitf(q),q.z+.02f),.008f);}
+static float eyeb(V p){return len(sub(p,EC))-.144f;}
+static float lipline(float x){return -.427f-.012f*expf(-x*x*900)+.008f*expf(-(x-.07f)*(x-.07f)*300)+.42f*x*x;}
+static float lips(V p){
+ float u=smin(cap(p,v(.032,-.388,-.655),v(.14,-.404,-.612),.029f,.024f),cap(p,v(.14,-.404,-.612),v(.232,-.420,-.545),.024f,.008f),.03f);
+ float l=smin(cap(p,v(0,-.468,-.645),v(.11,-.458,-.618),.038f,.032f),cap(p,v(.11,-.458,-.618),v(.222,-.424,-.548),.032f,.008f),.03f);
+ return smin(u,l,.010f);}
+static int lipmask(float x,float y){x=fabsf(x);float a=1-(x/.232f)*(x/.232f);if(a<=0)return 0;float u=.052f*powf(a,.85f)-.012f*expf(-x*x/.0007f),l=.064f*powf(a,.70f);y-=lipline(x);return y<u&&y>-l;}
+static float hairline(V p){return p.y-.50f+.46f*st(-.42f,.05f,p.z)+.25f*st(.1f,.6f,p.z);}
 static float curls(V p){
- float d=ell(p,v(0,.36,.16),v(.665,.70,.80));
+ float d=ell(p,v(0,.36,.16),v(.645,.68,.78));
  if(d>.3f)return d;
  V q=sub(p,v(0,.30,.14));float a=atan2f(q.x,-q.z),e=atan2f(q.y,sqrtf(q.x*q.x+q.z*q.z));
- float w=sinf(e*13+2.2f*sinf(a*4)+1.1f*sinf(a*9+e*5))*.5f+.5f, w2=sinf(a*11+2*sinf(e*7)+e*6)*.5f+.5f;
- d-=.045f*w*w+.035f*w2*w-.012f;
+ float w=sinf(e*13+2.2f*sinf(a*4)+1.1f*sinf(a*9+e*5))*.5f+.5f, w2=sinf(a*11+2*sinf(e*7)+e*6)*.5f+.5f,top=1-st(1.1f,1.5f,e);
+ d-=(.045f*w*w+.035f*w2*w)*top-.012f;
  float line=hairline(p)+.05f*sinf(p.x*21)*.6f; return smax(d,-line,.07f);}
-static float smooth_hair(V p){float d=ell(p,v(0,.36,.16),v(.645,.685,.785));V q=sub(p,v(.12,.9,.1));float a=atan2f(q.x,-q.z);d-=.012f*sinf(a*26+4*q.y);return smax(d,-hairline(p),.06f);}
+// short hair combed over from a parting on his right, with a wave above the forehead
+static float smooth_hair(V p){
+ float d=ell(p,v(0,.36,.17),v(.618,.650,.755)); if(d>.4f)return d;
+ float side=st(-.30f,-.16f,p.x);
+ d=smin(d,ell(p,v(.07,.74,-.20),v(.43,.255,.42)),.14f);
+ d+=.050f*expf(-powf((p.x+.27f-.10f*p.z)/.035f,2))*st(.55f,.7f,p.y)*st(.35f,.0f,p.z);     // parting
+ float line=p.y-(.565f+.115f*expf(-powf((p.x+.10f)/.17f,2))-.16f*st(.12f,.44f,p.x)-.13f*st(-.25f,-.46f,p.x))+.50f*st(-.44f,-.06f,p.z)+.30f*st(.05f,.6f,p.z);
+ float u=side>0?p.z*.75f-(p.y-.8f)*.75f+.35f*p.x*p.x-.45f*p.x:0,g=side*(.5f*sinf(u*34+1.5f*sinf(u*9))+.35f*sinf(u*71+p.x*3)+.25f*sinf(u*133+2*p.x));
+ float a=atan2f(p.z+.3f,p.y-.75f);g+=(1-side)*st(.10f,.40f,hypotf(p.z+.3f,p.y-.75f))*(.4f*sinf(a*24)+.3f*sinf(a*53));
+ return smax(d-.006f*g,-line,.045f);}
 static float scene(V p,int*m){
  float sx=p.x; V q=p;q.x=sqrtf(p.x*p.x+.0003f);
  float d=skin(q);int k=SKIN;float t;
- t=lids(q);d=smin(d,t,.05f);
- // cut the slit through the socket's skin as well
- {V c=v(.215,.035,-.475),r=sub(q,c);float kx=1-(r.x/.125f)*(r.x/.125f);kx=kx<0?0:kx;float up=.045f*(1-LID)-.035f*LID,s=mx(r.y-up*kx-.004f,-.043f*kx-r.y);s=mx(s,mx(r.z+.05f,len(v(r.x*.86f,r.y,r.z))-.2f));d=smax(d,-s,.01f);}
+ t=lids(q);d=smin(d,t,.045f);
+ {V r=sub(q,EC);float s=mx(slitf(r),mx(r.z+.05f,len(r)-.24f));d=smax(d,-s,.008f);}
  t=eyeb(q);if(t<d){d=t;k=EYE;}
- t=lips(q);if(t<d+.004f)k=LIP;d=smin(d,t,.035f);
+ t=lips(q);d=smin(d,t,.040f);if(k==SKIN&&p.z<-.4f&&lipmask(p.x,p.y))k=LIP;
+ if(k==LIP)d+=.010f*expf(-powf((p.y-lipline(q.x))/.007f,2));
  if(HAIRCUT==1){V h=q;h.x=sx;t=curls(h);if(t<d)k=HAIR;d=smin(d,t,.03f);}
- if(HAIRCUT==2){V h=q;h.x=sx;t=smooth_hair(h);if(t<d)k=HAIR;d=smin(d,t,.02f);}
+ if(HAIRCUT==2){V h=q;h.x=sx;t=smooth_hair(h);if(t<d)k=HAIR;d=smin(d,t,.015f);}
  if(m)*m=k;return d;}
 static V normal(V p,float e){float a=scene(add(p,v(e,-e,-e)),0),b=scene(add(p,v(-e,-e,e)),0),c=scene(add(p,v(-e,e,-e)),0),d=scene(add(p,v(e,e,e)),0);return nrm(v(a-b-c+d,-a-b+c+d,-a+b-c+d));}
 static int march(V o,V d,float t0,float t1,float*t,V*hit,int*m){float s=t0;for(int i=0;i<160&&s<t1;i++){V p=add(o,mul(d,s));float h=scene(p,m);if(h<.0007f){*t=s;*hit=p;return 1;}s+=h*.8f;}return 0;}
