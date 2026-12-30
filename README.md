@@ -68,3 +68,6 @@ The sculptures and the runner's training are only needed if you want to change t
 - `src/main.s` boot, scene list, vertical blank; `src/sound.s` mixer and score player; `src/tri.s` triangle filler and depth sorting
 - one file per scene in `src/` (assembly) and most in `gen/` (tables); `gen/sound.py` instruments and the tune
 - `sculpt/` the heads and the statue as distance fields; `motion/` the runner's body, training and throws
+
+## Licence
+[MIT](LICENSE)
