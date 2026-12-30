@@ -203,7 +203,7 @@ cap_wall: .asciz "24 BRICKS. LIVE PHYSICS"
 cap_knot: .asciz "624 TRIANGLES. NO 3D CHIP"
 cap_stone: .asciz "3072 CHIPS OF STONE"
 cap_face: .asciz "EVERY EXPRESSION ON SPRINGS"
-cap_hair: .asciz "16 LOCKS OF LIVE HAIR"
+cap_hair: .asciz "1000 YEARS WITHOUT A HAIRCUT"
 cap_man: .asciz "HE LEARNED TO RUN BY FALLING"
 cap_dots: .asciz "2048 DOTS ON SPRINGS"
 .align 2
