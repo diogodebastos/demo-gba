@@ -3,16 +3,16 @@ from lib import *
 import random
 random.seed(9); D=os.path.join(OUT,"..","gen","data",""); U=56; NN=11; REST=10
 raw("hairhead.bin",open(D+"poses.bin","rb").read())
-SPH=[((0,-16,6),36),((0,10,-2),31),((0,101,14),42)]   # skull, jaw, shoulders, in pixels, y down
+SPH=[((0,-24,5),30),((0,12,2),30),((0,92,3),42)]   # skull, jaw, shoulders, in pixels, y down
 pins=[]
 for s in (-1,1):
     for az,el in ((62,42),(80,20)):   # beside the forehead, combed back
-        a,e=math.radians(az),math.radians(el); x,y,z=s*.575*math.sin(a)*math.cos(e),.31+.61*math.sin(e),.14-.71*math.cos(a)*math.cos(e); pins.append(((x,y,z),(x+s*.07,y+.05,z+.16)))
+        a,e=math.radians(az),math.radians(el); x,y,z=s*.44*math.sin(a)**.5,.40+.45*math.sin(e),.09-.55*math.cos(a)*math.cos(e); pins.append(((x,y,z),(x+s*.07,y+.05,z+.16)))
     for f in (4,28,54):
-        a=math.radians(f); x,y,z=s*.05,.30+.63*math.cos(a),.13+.74*math.sin(a); b=math.radians(20)
-        pins.append(((x,y,z),(s*.22,.30+.66*math.cos(a)*math.cos(b),.16+.76*math.sin(a))))
+        a=math.radians(f); x,y,z=s*.06,.90-.05*abs(math.sin(a)),.05+.52*math.sin(a); b=math.radians(20)
+        pins.append(((x,y,z),(s*.24,.92-.05*abs(math.sin(a)),.08+.54*math.sin(a))))
     for f in (104,133,163):
-        a=math.radians(f); x,y,z=s*.58*math.sin(a),.30+.16,.13-.71*math.cos(a); pins.append(((x,y,z),(x*1.17,y-.12,.13+(z-.13)*1.17)))
+        a=math.radians(f); x,y,z=s*.46*math.sin(a),.62,.09-.56*math.cos(a); pins.append(((x,y,z),(x*1.17,y-.12,.13+(z-.13)*1.17)))
 pins=[[(p[0]*U,-p[1]*U,p[2]*U) for p in q] for q in pins]; NL=len(pins)
 N=[]
 for a,b in pins:
@@ -46,10 +46,10 @@ for l in range(4):
 raw("hairtex.bin",tex)
 w("hairshine.bin","H",[int(1024*min(63,9+22*math.sqrt(max(0,1-(i/64)**2))+30*max(0,1-(i/64)**2)**5)) for i in range(65)])
 pl=[(0,0,0)]*256
-for b,n,st in ((1,100,[(0,(74,28,28)),(1,(255,218,188))]),(101,30,[(0,(104,34,40)),(1,(238,142,132))]),(131,20,[(0,(90,84,100)),(1,(255,255,255))]),(151,20,[(0,(14,12,18)),(1,(96,172,190))]),
-             (171,50,[(0,(16,5,8)),(.35,(92,34,18)),(.7,(172,86,40)),(1,(246,176,104))]),(221,20,[(0,(24,10,40)),(1,(170,110,200))])):
+for b,n,st in ((1,100,[(0,(26,24,34)),(1,(226,214,194))]),(101,30,[(0,(30,26,34)),(1,(206,186,166))]),(131,20,[(0,(90,84,100)),(1,(255,255,255))]),(151,20,[(0,(12,8,10)),(1,(190,84,40))]),
+             (171,50,[(0,(16,5,8)),(.35,(92,34,18)),(.7,(172,86,40)),(1,(246,176,104))]),(221,20,[(0,(30,34,28)),(1,(150,156,100))])):
     for i in range(n): pl[b+i]=ramp(st,i/(n-1))
 pal("hairpal.bin",pl); grad("hairgrad.bin",[(0,(52,40,84)),(.55,(150,90,120)),(1,(240,180,150))],pl[1:4])
 wd=[2 if i==0 else 6 if i==1 else 8 if i<8 else (7,5,2)[i-8] for i in range(NN)]
-w("hairnear.bin","B",[max(0,min(255,round(2*(128+(5-.95*math.sqrt(r*r-x*x) if x<r else 8))))) for r in (35,16) for x in range(128)])
+w("hairnear.bin","B",[max(0,min(255,round(2*(128+(5-.95*math.sqrt(r*r-x*x) if x<r else 8))))) for r in (28,20) for x in range(128)])
 open(OUT+"hair.inc","w").write(".equ NL,%d\n.equ NN,%d\n"%(NL,NN)); w("hairwidth.bin","I",wd)

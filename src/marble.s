@@ -1,4 +1,4 @@
-@ A marble head under two moving lamps. The picture never changes: every one of its 239 colours is a way of answering to light, mixed anew 60 times a second.
+@ An Easter Island head under two moving lamps. The picture never changes: every one of its 239 colours is a way of answering to light, mixed anew 60 times a second.
 .include "src/gba.inc"
 .equ s_resp,EW                @ 239 x 128 answers
 .equ s_pal,shared             @ this picture's palette

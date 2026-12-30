@@ -1,4 +1,4 @@
-@ Long hair: 16 locks of 11 knots on a turning head. The knots fall, keep their distance, and slide off skull, jaw and shoulders.
+@ Long hair: 16 locks of 11 knots on a turning stone head. The knots fall, keep their distance, and slide off skull, jaw and shoulders.
 .include "src/gba.inc"
 .include "build/hair.inc"
 .equ s_p,shared               @ x y z, x y z one step ago. 8 bits of fraction
@@ -144,7 +144,7 @@ hair_draw:
 .pool
 .section .rodata
 .align 2
-hairballs: .word 0,-16*256,6*256, 0,10*256,-2*256, 0,101*256,14*256
+hairballs: .word 0,-24*256,5*256, 0,12*256,2*256, 0,92*256,3*256
 bin hairhead,hairhead.bin
 bin hairpins,hairpins.bin
 bin hairrest,hairrest.bin
@@ -295,7 +295,7 @@ again:
  bne again
  ldmfd sp!,{r4-r11,lr}
  bx lr
-radii: .word 36,31,42
+radii: .word 30,30,42
 c_n: .word 0
 c_a: .word 0
 c_b: .word 0

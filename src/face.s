@@ -1,4 +1,4 @@
-@ A face that moves: one still picture, a net of 340 knots over it, ten ways to pull the net and fifteen springs that do the pulling.
+@ A stone face that moves: one still picture, a net of 340 knots over it, ten ways to pull the net and fifteen springs that do the pulling.
 .include "src/gba.inc"
 .include "build/face.inc"
 .equ s_acc,shared             @ NV x {x y z}, 1/2048 pixel
