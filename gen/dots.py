@@ -15,9 +15,9 @@ def bat():                    # a battery, of course
 def knot():
     for i in range(N):
         t=u()*6.283; r=2+math.cos(3*t); a=u()*6.283; q=.42; yield (r+q*math.cos(a))*math.cos(2*t)*25,(r+q*math.cos(a))*math.sin(2*t)*25,(math.sin(3*t)+q*math.sin(a))*25
-def word():
-    b=sorted(textbits("DEMO GBA")); 
-    for i in range(N): x,y=b[i%len(b)]; k=i//len(b); yield (x+(k%3+.5)/3-23.5)*3.85,(y+(k//3%4+.5)/4-3.5)*7.6,(-9,5,13)[k//12]
+def word():                   # two lines, or the letters are too small for dots of 2 x 2 pixels
+    b=sorted([(x,y) for x,y in textbits("DEMO")]+[(x+3,y+9) for x,y in textbits("GBA")])
+    for i in range(N): x,y=b[i%len(b)]; k=i//len(b); yield (x+(k%4+.5)/4-11.5)*7.6,(y+(k//4%4+.5)/4-8)*7.0,(-5,5)[k//8%2]
 o=[]
 for f in (gal,bat,knot,word):
     p=list(f()); random.shuffle(p)
